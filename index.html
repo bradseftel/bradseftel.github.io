@@ -24,6 +24,16 @@ a:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
 li{margin-bottom:.5rem}
 a{color:var(--accent)}
 footer{padding-block:3rem;color:var(--soft);font-size:.9rem}
+form{margin:1.25rem 0 0}
+.field{margin-bottom:1rem}
+.field label{display:block;font-weight:600;margin-bottom:.3rem}
+.field input,.field textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.6rem .75rem}
+.field input:focus,.field textarea:focus{outline:3px solid var(--tag);outline-offset:1px}
+button.btn{border:0;cursor:pointer;font:inherit}
+button.btn:disabled{opacity:.6;cursor:wait}
+.form-status{margin-top:1rem;font-weight:600}
+.form-status.success{color:var(--accent)}
+.form-status.error{color:#b3261e}
 </style>
 </head>
 <body>
@@ -63,8 +73,58 @@ footer{padding-block:3rem;color:var(--soft);font-size:.9rem}
 
   <h2 id="contact">Get in touch</h2>
   <p>Send the computer’s make and model, what’s happening and when it started. Please don’t send passwords.</p>
-  <a class="btn" href="mailto:brad@bradseftel.dev?subject=Computer%20repair">Email me</a>
+  <form id="contact-form" action="https://formspree.io/f/xrenpano" method="POST">
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="message">What’s wrong with the computer?</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+    </div>
+    <button type="submit" class="btn">Send message</button>
+    <div id="form-status" class="form-status" role="status"></div>
+  </form>
+  <p>Or email me directly at <a href="mailto:brad@bradseftel.dev?subject=Computer%20repair">brad@bradseftel.dev</a>.</p>
 </main>
 <footer>Brad Seftel · <a href="https://github.com/bradseftel">GitHub</a></footer>
+<script>
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    status.className = 'form-status';
+    status.textContent = '';
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending…';
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+      if (res.ok) {
+        form.reset();
+        status.className = 'form-status success';
+        status.textContent = 'Thanks! Your message has been sent. I’ll reply soon.';
+      } else {
+        throw new Error('Formspree returned ' + res.status);
+      }
+    } catch (err) {
+      status.className = 'form-status error';
+      status.textContent = 'Sorry, the message didn’t send. Please email brad@bradseftel.dev instead.';
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Send message';
+    }
+  });
+</script>
 </body>
 </html>
