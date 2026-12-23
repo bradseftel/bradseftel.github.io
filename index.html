@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Local computer repair and tech help in Ontario for homes and small businesses. A plain explanation and a price before any work starts.">
 <title>Brad Seftel | Computer repair and tech help</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4fcff;--grid:rgba(0,150,199,.08);--panel:#ffffff;--ink:#0a2540;--soft:#4a6785;--line:#bfe3f0;--accent:#00c2a8;--on:#022b26;--err:#e63956}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#13232c;--grid:rgba(120,220,255,.06);--panel:#1c3340;--ink:#f2fbff;--soft:#a9c7d6;--line:#2f4f5e;--accent:#5ff5d2;--on:#04201b;--err:#ff8a8a}}
+:root{color-scheme:dark;--bg:#171232;--grid:rgba(232,165,181,.05);--panel:rgba(38,23,56,.72);--ink:#f5eef3;--soft:#c9b6c6;--line:#4a2c52;--accent:#e8a5b5;--accent-hi:#f5c4cf;--on:#2a1430;--err:#ff8a9a;--glow:rgba(173,87,96,.35)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{margin:0;min-height:100vh;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;min-height:100vh;position:relative;background-color:var(--bg);background-image:linear-gradient(170deg,#151433 0%,#261738 50%,#371a39 80%,#5a2440 100%);background-attachment:fixed;color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("assets/circuitboardBG.jpeg") center/cover no-repeat;opacity:.14;filter:hue-rotate(55deg) saturate(.7);pointer-events:none}
 a{color:var(--accent);text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 p{color:var(--soft);max-width:36rem;margin:0 0 1rem}
@@ -19,18 +22,18 @@ li{margin-bottom:.5rem}
 .wrap{max-width:64rem;margin:auto;padding:0 1.25rem}
 
 /* Top bar */
-.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem;flex-wrap:wrap;padding-block:.6rem}
 .brand{display:flex;align-items:center;gap:.7rem;font:600 .8rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none}
 .brand::before{content:"> ";color:var(--accent)}
-.avatar{width:2.25rem;height:2.25rem;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex-shrink:0}
+.avatar{width:2.25rem;height:2.25rem;border-radius:50%;object-fit:cover;border:2px solid var(--accent);box-shadow:0 0 12px rgba(232,165,181,.45);flex-shrink:0}
 .nav{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
 .nav a{color:var(--soft);text-decoration:none;font-size:.95rem}
 .nav a:hover{color:var(--ink)}
 
 /* Buttons */
-.btn{display:inline-block;background:var(--accent);color:var(--on);padding:.7rem 1.1rem;border-radius:4px;text-decoration:none;font-weight:600;border:0}
-.btn:hover{filter:brightness(1.08)}
+.btn{display:inline-block;background:var(--accent);color:var(--on);padding:.7rem 1.1rem;border-radius:4px;text-decoration:none;font-weight:600;border:0;box-shadow:0 0 18px rgba(232,165,181,.25)}
+.btn:hover{background:var(--accent-hi)}
 .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn-ghost:hover{border-color:var(--accent);filter:none}
 button.btn{cursor:pointer;font:inherit;font-weight:600}
@@ -39,14 +42,15 @@ button.btn:disabled{opacity:.6;cursor:wait}
 /* Hero */
 .hero{padding-block:4.5rem 3.5rem;display:grid;gap:3rem;grid-template-columns:1.1fr .9fr;align-items:center}
 .eyebrow{font:600 .78rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 1.1rem}
-h1{font-size:clamp(2.1rem,5.6vw,3.4rem);line-height:1.08;font-weight:650;margin:0 0 1.1rem;letter-spacing:-.03em}
+h1,h2{font-family:Montserrat,ui-sans-serif,system-ui,sans-serif}
+h1{font-size:clamp(2.1rem,5.6vw,3.4rem);line-height:1.12;font-weight:300;margin:0 0 1.1rem;letter-spacing:.01em}
 .hero .lead{font-size:1.08rem}
 .cta-row{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.75rem 0 1.5rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0}
 .chips li{margin:0;font:.8rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;background:var(--panel)}
 
 /* Status card in hero */
-.status{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.25rem 1.3rem;box-shadow:0 20px 50px -30px rgba(0,0,0,.5)}
+.status{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.25rem 1.3rem;box-shadow:0 20px 50px -30px rgba(0,0,0,.6),0 0 40px -20px var(--glow)}
 .status-head{display:flex;justify-content:space-between;align-items:center;font:.78rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--soft);padding-bottom:.9rem;border-bottom:1px solid var(--line);margin-bottom:.4rem}
 .dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);margin-right:.45rem;vertical-align:middle}
 .status-row{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
@@ -63,7 +67,7 @@ h1{font-size:clamp(2.1rem,5.6vw,3.4rem);line-height:1.08;font-weight:650;margin:
 /* Sections */
 section{padding-block:4.5rem}
 .section-head{margin-bottom:2rem;max-width:40rem}
-.section-head h2{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 .6rem;font-weight:650}
+.section-head h2{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:.02em;margin:0 0 .6rem;font-weight:300}
 .section-head p{margin:0}
 
 /* Service cards */

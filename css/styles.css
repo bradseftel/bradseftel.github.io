@@ -1,13 +1,13 @@
 :root {
-  --navy: #16233B;
-  --navy-deep: #0F1929;
-  --line: #3A5578;
-  --line-bright: #8FC1E3;
-  --paper: #EDEFE9;
-  --paper-dim: #D9DCD2;
-  --amber: #E3963E;
-  --amber-bright: #F2AC5C;
-  --ink: #16233B;
+  --navy: #171232;
+  --navy-deep: #0F0B22;
+  --line: #4A2C52;
+  --line-bright: #E8A5B5;
+  --paper: #F5EEF3;
+  --paper-dim: #D9C9D4;
+  --amber: #E8A5B5;
+  --amber-bright: #F5C4CF;
+  --ink: #171232;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -19,19 +19,27 @@ body {
   color: var(--paper);
   font-family: 'IBM Plex Sans', sans-serif;
   line-height: 1.6;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-image: linear-gradient(170deg, #151433 0%, #261738 50%, #371a39 80%, #5a2440 100%);
   background-attachment: fixed;
   opacity: 1;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url('../assets/circuitboardBG.jpeg') center/cover no-repeat;
+  opacity: 0.14;
+  filter: hue-rotate(55deg) saturate(0.7);
+  pointer-events: none;
 }
 
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse at 20% 0%, rgba(22,35,59,0.2) 0%, var(--navy) 55%);
+  background: radial-gradient(ellipse at 20% 0%, rgba(173,87,96,0.18) 0%, var(--navy) 55%);
   pointer-events: none;
   z-index: 0;
 }
@@ -132,8 +140,8 @@ nav a:hover { opacity: 1; color: var(--amber-bright); }
   background: var(--line-bright);
 }
 h1 {
-  font-family: 'IBM Plex Mono', monospace;
-  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
   font-size: clamp(32px, 5.5vw, 52px);
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -236,9 +244,10 @@ section { padding: 64px 0; border-top: 1px solid var(--line); }
   font-size: 13px;
 }
 h2 {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Montserrat', sans-serif;
   font-size: 26px;
-  font-weight: 600;
+  font-weight: 300;
+  letter-spacing: 0.02em;
   color: var(--paper);
 }
 
@@ -353,9 +362,9 @@ h2 {
   transform: rotate(-1deg);
 }
 .preview-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line); font: 9px 'IBM Plex Mono', monospace; color: var(--line-bright); }
-.preview-top i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 3px rgba(227,150,62,.15); }
+.preview-top i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 3px rgba(232,165,181,.15); }
 .preview-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
-.preview-kpis span { height: 35px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(143,193,227,.14), transparent); }
+.preview-kpis span { height: 35px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(232,165,181,.14), transparent); }
 .preview-chart { height: 88px; border: 1px solid var(--line); padding: 12px 10px 0; display: flex; align-items: flex-end; gap: 7px; }
 .preview-chart b { flex: 1; height: 35%; background: var(--line-bright); opacity: .7; }
 .preview-chart b:nth-child(2) { height: 52%; }.preview-chart b:nth-child(3) { height: 43%; }.preview-chart b:nth-child(4) { height: 67%; }.preview-chart b:nth-child(5) { height: 58%; }.preview-chart b:nth-child(6) { height: 82%; background: var(--amber); opacity: 1; }.preview-chart b:nth-child(7) { height: 48%; }
@@ -492,7 +501,7 @@ h2 {
   padding: 16px 18px;
   border-left: 2px solid var(--amber);
   color: var(--paper-dim);
-  background: rgba(227, 150, 62, 0.07);
+  background: rgba(232, 165, 181, 0.07);
   font-size: 13px;
 }
 
@@ -515,7 +524,7 @@ h2 {
 }
 @keyframes demo-arrow-pulse {
   0%, 100% { color: var(--amber); }
-  50% { color: var(--amber-bright); text-shadow: 0 0 10px rgba(242, 172, 92, 0.65); }
+  50% { color: var(--amber-bright); text-shadow: 0 0 10px rgba(245, 196, 207, 0.65); }
 }
 
 @media (max-width: 620px) {
@@ -528,7 +537,7 @@ h2 {
   }
   @keyframes demo-arrow-pulse {
     0%, 100% { color: var(--amber); transform: rotate(90deg); }
-    50% { color: var(--amber-bright); transform: rotate(90deg); text-shadow: 0 0 10px rgba(242, 172, 92, 0.65); }
+    50% { color: var(--amber-bright); transform: rotate(90deg); text-shadow: 0 0 10px rgba(245, 196, 207, 0.65); }
   }
 }
 
