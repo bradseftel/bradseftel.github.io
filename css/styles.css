@@ -184,7 +184,7 @@ h1 .amber { color: var(--amber); }
   border-color: var(--line);
   color: var(--paper);
 }
-.btn-ghost:hover { border-color: var(--line-bright); color: var(--line-bright); }
+.btn-ghost:hover { border-color: var(--amber); color: var(--paper); }
 
 /* Schematic — signature element */
 .schematic {

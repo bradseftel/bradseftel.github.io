@@ -17,28 +17,65 @@
 <meta property="og:image:alt" content="Brad Seftel — website development and custom business automation in Southwestern Ontario">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bradseftel.dev/assets/social-preview.png">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#171232">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/styles.css">
+<style>
+/* Globe background for this page (replaces the circuit image from styles.css) */
+body.service-page::after {
+  background: url('../assets/globe-background.jpg') center/cover no-repeat;
+}
+
+/* Top bar matched to index.html */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,#171232 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #4a2c52}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem;flex-wrap:wrap;padding-block:.6rem}
+.topbar .brand{display:flex;align-items:center;gap:.7rem;font:600 .8rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#f5eef3;text-decoration:none}
+.topbar .brand::before{content:"> ";color:#e8a5b5}
+.topbar .avatar{width:2.25rem;height:2.25rem;border-radius:50%;object-fit:cover;border:2px solid #e8a5b5;box-shadow:0 0 12px rgba(232,165,181,.45);flex-shrink:0}
+.topbar .nav{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.topbar .nav a{color:#c9b6c6;text-decoration:none;font:inherit;font-size:.95rem;letter-spacing:0;text-transform:none}
+.topbar .nav a:hover{color:#f5eef3}
+@media (max-width: 560px) {
+  .topbar .nav a:not(.btn){display:none}
+}
+
+/* Back-to-home link in the footer */
+.service-page footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+.back-home {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e8a5b5;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.back-home:hover { border-bottom-color: #e8a5b5; }
+</style>
+<link rel="stylesheet" href="../css/reveal.css">
+<script src="../js/reveal.js" defer></script>
 </head>
 <body class="service-page">
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand"><img class="avatar" src="../assets/bioPic.jpeg" alt="" width="36" height="36">Brad Seftel Tech</span>
+  </div>
+</div>
 <div class="wrap">
-  <header>
-    <a class="brand" href="/" aria-label="Brad Seftel — home">BRAD SEFTEL <span>/ WEBSITE DEVELOPMENT</span></a>
-    <nav aria-label="Primary navigation">
-      <a href="/#services">Services</a>
-      <a href="/#about">About</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-  </header>
   <main>
     <section class="service-hero">
       <div class="eyebrow">Stratford — serving Southwestern Ontario</div>
       <h1>Website development built around your <span class="amber">business.</span></h1>
       <p class="hero-sub service-intro">I build clear, accessible websites and focused web applications that help customers understand your business and take action without unnecessary complexity.</p>
-      <div class="hero-actions"><a href="/#contact" class="btn btn-primary">Discuss your website</a></div>
+      <div class="hero-actions"><a href="../index.html#contact" class="btn btn-ghost">Discuss your website</a></div>
     </section>
     <section>
       <div class="section-head"><span class="section-num">01</span><h2>What I can build</h2></div>
@@ -50,10 +87,13 @@
     <section>
       <div class="section-head"><span class="section-num">02</span><h2>A practical development process</h2></div>
       <p class="service-intro">We start with what the site needs to accomplish, identify the smallest useful scope, and build from there. The result is designed to be understandable, dependable, and easy to maintain.</p>
-      <a href="/#contact" class="btn btn-ghost service-cta">Tell me what you need</a>
+      <a href="../index.html#contact" class="btn btn-ghost service-cta">Tell me what you need</a>
     </section>
   </main>
-  <footer>BUILT LOCALLY — REV. 2026</footer>
+  <footer>
+    <a class="back-home" href="../index.html">← Back to home page</a>
+    <span>BUILT LOCALLY — REV. 2026</span>
+  </footer>
 </div>
 </body>
 </html>
