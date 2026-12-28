@@ -127,6 +127,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   .nav a:not(.btn){display:none}
 }
 
+/* Linux cards: flip to show a short bio on hover (or tap on touch screens) */
+[data-stagger] > .flip-card { padding: 0; background: none; border: 0; perspective: 1000px; }
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.flip-card:hover .flip-inner,
+.flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.4rem;
+}
+.flip-front { display: block; }
+.flip-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.flip-face h3 { font-size: 1.05rem; margin: 0 0 .5rem; color: var(--ink); }
+.flip-face p { font-size: .93rem; margin: 0; color: var(--soft); }
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner { transition: none; }
+}
+
 /* Linux cards: enlarge on hover */
 [data-stagger].is-visible > .card:hover {
   scale: 1.05;
@@ -135,12 +166,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 }
 </style>
 <link rel="stylesheet" href="css/reveal.css">
-<script src="js/reveal.js" defer></script></head>
+<script src="js/reveal.js" defer></script>
+</head>
 <body>
 
 <div class="topbar">
   <div class="wrap">
-    <a class="brand" href="#top"><img class="avatar" src="assets/bioPic.jpeg" alt="" width="36" height="36">Brad Seftel PC Repair &amp; Website Development</a>
+    <a class="brand" href="#top"><img class="avatar" src="assets/bioPic.jpeg" alt="" width="36" height="36">Brad Seftel</a>
     <nav class="nav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
@@ -153,7 +185,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <header class="wrap hero" id="top">
   <div>
-    <p class="eyebrow">Local computer repair · Ontario</p>
+    <p class="eyebrow">Local computer repair and Website Development · Stratford Ontario</p>
     <h1>Computer acting up? Let’s fix it.</h1>
     <p class="lead">Local computer repair and tech help for homes and small businesses. You get a plain explanation and a price before any work starts.</p>
     <div class="cta-row">
@@ -198,20 +230,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <article class="card"><span class="icon">05</span><h3>Wi-Fi and printers</h3><p>Dropped connections and printers that won’t print.</p></article>
       <article class="card"><span class="icon">06</span><h3>Small business tools</h3><p>Python automation, custom tools and websites for repetitive work.</p></article>
     </div>
-    <p style="margin:1.5rem 0 0">I also install and fix Linux systems, from a fresh install to troubleshooting a system that won’t boot or behave.</p>
+  </div>
+</section>
+
+<section id="linux">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow mono" style="font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 1rem">Linux</p>
+      <h2>Linux support</h2>
+      <p>I also install and fix Linux systems, from a fresh install to troubleshooting a system that won’t boot or behave.</p>
+    </div>
     <div class="cards" data-stagger style="margin-top:1.5rem">
-      <article class="card">
-        <img class="distro-icon" src="assets/ubuntu-logo.png" alt="Ubuntu logo" width="44" height="44">
-        <h3>Ubuntu</h3><p>Installs, updates and fixes for Ubuntu desktops.</p>
-      </article>
-      <article class="card">
-        <img class="distro-icon" src="assets/mint-logo.png" alt="Linux Mint logo" width="44" height="44">
-        <h3>Linux Mint</h3><p>Setup and repairs for Mint, a friendly choice for people switching from Windows.</p>
-      </article>
-      <article class="card">
-        <img class="distro-icon" src="assets/arch-logo.png" alt="Arch Linux logo" width="44" height="44">
-        <h3>Arch</h3><p>Installs, updates and fixes for Arch Linux, from a clean base install to a system that won’t boot.</p>
-      </article>
+      <article class="card flip-card"><div class="flip-inner"><div class="flip-face flip-front"><img class="distro-icon" src="assets/ubuntu-logo.png" alt="Ubuntu logo" width="44" height="44">
+        <h3>Ubuntu</h3><p>Installs, updates and fixes for Ubuntu desktops.</p></div><div class="flip-face flip-back"><h3>Ubuntu</h3><p>The most widely used beginner-friendly Linux desktop. New releases come every six months, with long-term support versions every two years for stability.</p></div></div></article>
+      <article class="card flip-card"><div class="flip-inner"><div class="flip-face flip-front"><img class="distro-icon" src="assets/mint-logo.png" alt="Linux Mint logo" width="44" height="44">
+        <h3>Linux Mint</h3><p>Setup and repairs for Mint, a friendly choice for people switching from Windows.</p></div><div class="flip-face flip-back"><h3>Linux Mint</h3><p>Built on Ubuntu, with a familiar menu and taskbar that suits people switching from Windows. Cinnamon is its flagship desktop, and it is known for being easy to set up.</p></div></div></article>
+      <article class="card flip-card"><div class="flip-inner"><div class="flip-face flip-front"><img class="distro-icon" src="assets/arch-logo.png" alt="Arch Linux logo" width="44" height="44">
+        <h3>Arch</h3><p>Installs, updates and fixes for Arch Linux, from a clean base install to a system that won’t boot.</p></div><div class="flip-face flip-back"><h3>Arch</h3><p>A lightweight rolling-release system where you build the setup you want from a minimal base. Known for up-to-date packages and the excellent Arch Wiki.</p></div></div></article>
     </div>
   </div>
 </section>
@@ -294,7 +329,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>Brad Seftel · Computer repair and tech help, Ontario</span>
+    <span>Brad Seftel · Computer repair and tech help, Stratford Ontario</span>
     <span><a href="https://github.com/bradseftel">GitHub</a> · <a href="#top">Back to top</a></span>
   </div>
 </footer>
@@ -332,6 +367,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       submitButton.textContent = 'Send message';
     }
   });
+</script>
+<script>
+// Tap to flip the Linux cards on touch screens (hover handles mouse users).
+document.querySelectorAll('.flip-card').forEach(function (card) {
+  card.addEventListener('click', function () {
+    card.classList.toggle('is-flipped');
+  });
+});
 </script>
 </body>
 </html>
