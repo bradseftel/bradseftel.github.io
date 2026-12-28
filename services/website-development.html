@@ -41,6 +41,27 @@ body.service-page::after {
   .topbar .nav a:not(.btn){display:none}
 }
 
+/* PC Repair button in the top bar, styled like the homepage's ghost buttons */
+.topbar .topbar-home {
+  background: transparent;
+  color: #f5eef3;
+  border: 1px solid #4a2c52;
+  border-radius: 4px;
+  padding: .7rem 1.1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  transition: border-color .2s ease;
+}
+.topbar .topbar-home:hover {
+  background: transparent;
+  color: #f5eef3;
+  border-color: #e8a5b5;
+}
+
 /* Back-to-home link in the footer */
 .service-page footer {
   display: flex;
@@ -66,7 +87,8 @@ body.service-page::after {
 <body class="service-page">
 <div class="topbar">
   <div class="wrap">
-    <span class="brand"><img class="avatar" src="../assets/bioPic.jpeg" alt="" width="36" height="36">Brad Seftel Tech</span>
+    <span class="brand"><img class="avatar" src="../assets/bioPic.jpeg" alt="" width="36" height="36">Brad Seftel PC Repair &amp; Website Development</span>
+    <a class="btn btn-ghost topbar-home" href="../index.html">PC Repair</a>
   </div>
 </div>
 <div class="wrap">
