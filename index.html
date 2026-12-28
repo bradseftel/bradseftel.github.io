@@ -127,41 +127,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   .nav a:not(.btn){display:none}
 }
 
-/* Linux cards: enlarge on hover and show a scrolling binary cursor */
-[data-stagger] > .card { cursor: none; }
+/* Linux cards: enlarge on hover */
 [data-stagger].is-visible > .card:hover {
   scale: 1.05;
   transition: opacity .6s ease, transform .6s ease, scale .25s ease;
   transition-delay: 0s !important;
 }
-.binary-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 100;
-  pointer-events: none;
-  padding: 3px 7px;
-  border-radius: 4px;
-  background: rgba(23,18,50,.85);
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  font: 600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  letter-spacing: .08em;
-  white-space: pre;
-  opacity: 0;
-  transition: opacity .15s ease;
-}
-.binary-cursor.is-on { opacity: 1; }
 </style>
 <link rel="stylesheet" href="css/reveal.css">
-<script src="js/reveal.js" defer></script>
-<script src="js/binary-cursor.js" defer></script>
-</head>
+<script src="js/reveal.js" defer></script></head>
 <body>
 
 <div class="topbar">
   <div class="wrap">
-    <a class="brand" href="#top"><img class="avatar" src="assets/bioPic.jpeg" alt="" width="36" height="36">Brad Seftel Tech</a>
+    <a class="brand" href="#top"><img class="avatar" src="assets/bioPic.jpeg" alt="" width="36" height="36">Brad Seftel PC Repair &amp; Website Development</a>
     <nav class="nav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
@@ -217,7 +196,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <article class="card"><span class="icon">03</span><h3>Upgrades</h3><p>More speed from the computer you already own. Parts extra.</p></article>
       <article class="card"><span class="icon">04</span><h3>New computer setup</h3><p>Accounts, programs and file transfer, done for you.</p></article>
       <article class="card"><span class="icon">05</span><h3>Wi-Fi and printers</h3><p>Dropped connections and printers that won’t print.</p></article>
-      <article class="card"><span class="icon">06</span><h3>Small business tools</h3><p>Python automation, custom tools and websites for repetitive work.</p><a class="card-link" href="services/website-development.html">Websites →</a> <a class="card-link" href="services/custom-business-automation.html">Automation →</a></article>
+      <article class="card"><span class="icon">06</span><h3>Small business tools</h3><p>Python automation, custom tools and websites for repetitive work.</p></article>
     </div>
     <p style="margin:1.5rem 0 0">I also install and fix Linux systems, from a fresh install to troubleshooting a system that won’t boot or behave.</p>
     <div class="cards" data-stagger style="margin-top:1.5rem">
